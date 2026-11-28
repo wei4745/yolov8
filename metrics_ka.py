@@ -1,6 +1,8 @@
 import argparse
+
 import torch
 from thop import profile
+
 from ultralytics import YOLO
 
 
@@ -35,15 +37,16 @@ def main():
 
     print("\n测试集性能：")
     # 注意：数据集yaml必须有test字段，没有请改成 split="val"
-    metrics = model.val(batch=1,
-                        plots=True,
-                        imgsz=imgsz,
-                        split="test",
-                        save_txt=True,
-                        save_conf=True,  # 可选，保存置信度
-                        name=val_name,  # 自定义名称
-                        project="/kaggle/working/val"  # 可选，自定义项目路径
-                        )
+    metrics = model.val(
+        batch=1,
+        plots=True,
+        imgsz=imgsz,
+        split="test",
+        save_txt=True,
+        save_conf=True,  # 可选，保存置信度
+        name=val_name,  # 自定义名称
+        project="/kaggle/working/val",  # 可选，自定义项目路径
+    )
 
     print(f"mAP50-95 : {metrics.box.map:.4f}")
     print(f"mAP50    : {metrics.box.map50:.4f}")
@@ -51,9 +54,7 @@ def main():
     print(f"推理时间 : {metrics.speed['inference']:.2f} ms")
     print(f"后处理   : {metrics.speed['postprocess']:.2f} ms")
 
-    total_ms = (metrics.speed['preprocess'] +
-                metrics.speed['inference'] +
-                metrics.speed['postprocess'])
+    total_ms = metrics.speed["preprocess"] + metrics.speed["inference"] + metrics.speed["postprocess"]
     print(f"单图总耗时 : {total_ms:.2f} ms")
     # 真实FPS：包含预处理推理后处理
     print(f"FPS: {1000 / total_ms:.1f}")
@@ -77,5 +78,5 @@ def main():
         print(f"类别{idx:2d} mAP50‑95: {ap:.4f}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
