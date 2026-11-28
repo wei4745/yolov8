@@ -16,7 +16,7 @@ WORKERS = 0
 
 def main():
     model = YOLO(MODEL_CFG)
-    criterion = model.model.init_criterion()
+    model.model.init_criterion()
 
     # print("=" * 50)
     # print("NWD 启用状态检查：")
@@ -68,7 +68,6 @@ def main():
         verbose=True,
         seed=17,  # 固定随机种子，方便复现
         deterministic=True,
-
     )
 
 

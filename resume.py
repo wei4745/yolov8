@@ -18,7 +18,7 @@ def main():
 
     # resume=True 开启断点续训
     # 不要写 data、epochs、batch等大部分参数！会自动从last.pt读取
-    results = model.train(resume=True)
+    model.train(resume=True)
 
 
 if __name__ == "__main__":

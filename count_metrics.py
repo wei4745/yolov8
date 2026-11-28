@@ -1,4 +1,4 @@
-"""Evaluate YOLO per-image counting RMSE and MAPE on a labeled validation or test split.
+"""Evaluate YOLO per-image counting RMSE and MAP on a labeled validation or test split.
 
 Run with the blueberry defaults: python count_metrics.py
 Use --split val to evaluate validation images; test is the default.
@@ -7,7 +7,7 @@ The input size defaults to the checkpoint's training size (800). The detection c
 because this test split contains an image with 307 annotated objects.
 
 RMSE = sqrt(mean((predicted_count - true_count)^2)), including all images in the selected split.
-MAPE (%) = 100 * mean(abs(predicted_count - true_count) / true_count), excluding zero true counts.
+MAP (%) = 100 * mean(abs(predicted_count - true_count) / true_count), excluding zero true counts.
 Compute these separately for total counts and each class; do not divide dataset-wide totals.
 Outputs: per_image.csv (counts) and summary.json (metrics, valid sample counts, and inference settings).
 Missing or invalid labels fail evaluation; an empty label file represents zero objects.
@@ -41,7 +41,7 @@ def load_counts(root, split, class_ids):
 
 
 def count_errors(true, pred):
-    """Calculate counting errors; zero true counts are excluded only from MAPE."""
+    """Calculate counting errors; zero true counts are excluded only from MAP."""
     error, valid = pred - true, true > 0
     return {
         "rmse": float(np.sqrt(np.mean(error**2))),
